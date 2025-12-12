@@ -241,7 +241,7 @@ const AgoraView = ({ theme }) => {
       <div className="flex justify-between items-center mb-8">
         <div>
           <h2 className={`text-3xl font-bold ${theme.text} mb-2`}>Ágora</h2>
-          <p className={theme.textMuted}>Explore e compare processos de organizações públicas e privadas.</p>
+          <p className={theme.textMuted}>Explore, compare e melhore processos.</p>
         </div>
         <div className={`flex items-center px-4 py-2 rounded-lg ${theme.glass}`}>
           <Search className={`w-5 h-5 ${theme.textMuted} mr-2`} />
