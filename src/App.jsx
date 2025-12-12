@@ -231,16 +231,16 @@ const AgoraView = ({ theme }) => {
   const [comparing, setComparing] = useState(null);
 
   const cards = [
-    { id: 1, org: "Nubank", process: "Reembolso de Despesas", tags: ["Fintech", "Ágil"], upvotes: 1240, color: "bg-purple-600" },
-    { id: 2, org: "Gov.br", process: "Compra de Medicamentos", tags: ["Gov", "Saúde"], upvotes: 850, color: "bg-blue-600" },
-    { id: 3, org: "Magalu", process: "Logística Reversa", tags: ["Varejo", "Logística"], upvotes: 2100, color: "bg-blue-400" },
+    { id: 1, org: "CRH", process: "Reembolso de Despesas", tags: ["Servidores", "Eventos"], upvotes: 1240, color: "bg-purple-600" },
+    { id: 2, org: "DIMO", process: "Compra de Insumos", tags: ["Contratação", "Saúde"], upvotes: 850, color: "bg-blue-600" },
+    { id: 3, org: "COINFO", process: "Empréstimo de Equipamento", tags: ["Suporte", "Logística"], upvotes: 2100, color: "bg-blue-400" },
   ];
 
   return (
     <div className="p-8 w-full h-full overflow-y-auto">
       <div className="flex justify-between items-center mb-8">
         <div>
-          <h2 className={`text-3xl font-bold ${theme.text} mb-2`}>A Ágora</h2>
+          <h2 className={`text-3xl font-bold ${theme.text} mb-2`}>Ágora</h2>
           <p className={theme.textMuted}>Explore e compare processos de organizações públicas e privadas.</p>
         </div>
         <div className={`flex items-center px-4 py-2 rounded-lg ${theme.glass}`}>
@@ -310,14 +310,14 @@ export default function BPMGovApp() {
       {/* Sidebar de Navegação */}
       <nav className={`w-20 flex flex-col items-center py-8 border-r ${theme.sidebar} z-20 transition-colors duration-500`}>
         <div className="w-10 h-10 bg-indigo-600 rounded-xl mb-10 shadow-lg shadow-indigo-500/20 flex items-center justify-center">
-          <span className="font-bold text-white">B</span>
+          <span className="font-bold text-white">K</span>
         </div>
         
         <div className="flex flex-col space-y-8 w-full flex-1">
           <NavIcon icon={GitBranch} active={activeTab === 'editor'} onClick={() => setActiveTab('editor')} label="Editor" theme={theme} />
           <NavIcon icon={Globe} active={activeTab === 'agora'} onClick={() => setActiveTab('agora')} label="Ágora" theme={theme} />
-          <NavIcon icon={Users} active={false} label="Equipe" theme={theme} />
-          <NavIcon icon={Settings} active={false} label="Ajustes" theme={theme} />
+          <NavIcon icon={Users} active={false} label="Equipe" theme={theme} onClick={() => setActiveTab('editor')}/>
+          <NavIcon icon={Settings} active={false} label="Ajustes" theme={theme} onClick={() => setActiveTab('editor')}/>
         </div>
 
         {/* Toggle Dark/Light Mode */}
@@ -340,7 +340,7 @@ export default function BPMGovApp() {
               <div className={`p-6 border-b ${theme.border} flex justify-between items-center`}>
                 <h2 className={`text-xl font-bold ${theme.text} flex items-center gap-2`}>
                   <MessageSquare className="w-5 h-5 text-indigo-500" />
-                  Elo Assistant
+                  BPMGov
                 </h2>
                 <span className="text-xs px-2 py-1 rounded bg-teal-50 text-teal-600 border border-teal-100 font-medium">Online</span>
               </div>
@@ -361,11 +361,11 @@ export default function BPMGovApp() {
                   </p>
                 </div>
                 <div className="flex gap-2 pointer-events-auto">
-                  <button className={`px-4 py-2 rounded-lg text-sm font-medium ${theme.glass} hover:bg-black/5 ${theme.text} flex items-center gap-2 transition-colors`}>
+                  <button className={`px-4 py-2 rounded-lg text-sm font-medium ${theme.glass} hover:bg-black/5 ${theme.text} flex items-center gap-2 transition-colors`} onClick={() => setActiveTab('agora')} >
                     <Users className="w-4 h-4" />
                     Colaborar
                   </button>
-                  <button className={`px-4 py-2 rounded-lg text-sm font-medium ${COMMON_STYLES.button}`}>
+                  <button className={`px-4 py-2 rounded-lg text-sm font-medium ${COMMON_STYLES.button}`} onClick={() => setActiveTab('agora')} >
                     Publicar
                   </button>
                 </div>
