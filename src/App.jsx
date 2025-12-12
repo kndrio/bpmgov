@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import { 
   MessageSquare, 
   GitBranch, 
@@ -7,14 +7,9 @@ import {
   Play, 
   Search, 
   Settings, 
-  Plus, 
-  ChevronRight, 
-  MessageCircle,
   Clock,
   ThumbsUp,
   ArrowRight,
-  Minimize2,
-  Maximize2,
   Sun,
   Moon
 } from 'lucide-react';
@@ -442,3 +437,4 @@ const NavIcon = ({ icon: Icon, active, onClick, label, theme }) => (
     </span>
   </button>
 );
+
